@@ -183,7 +183,7 @@ define build-dtimage-target
             echo "ERROR: No DTB directory found for dt.img" >&2; \
             exit 1; \
         fi; \
-        $(DTBTOOL) -o $@ -s $(BOARD_KERNEL_PAGESIZE) -p $(KERNEL_OUT)/scripts/dtc/ "$$dtb_dir"
+        $(DTBTOOL) -o $@ -s $(BOARD_KERNEL_PAGESIZE) -p $(HOST_OUT_EXECUTABLES)/ "$$dtb_dir"
     $(hide) chmod a+r $@
 endef
 
