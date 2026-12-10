@@ -27,3 +27,7 @@
 
 #sysfs emmc dload type
 type sysfs_emmc_dload, sysfs_type, fs_type;
+
+# Calcite health service references the vendor-prefixed names for these legacy types.
+typealias sysfs_battery_supply alias vendor_sysfs_battery_supply;
+typealias sysfs_usb_supply alias vendor_sysfs_usb_supply;
