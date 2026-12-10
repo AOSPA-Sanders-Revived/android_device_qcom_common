@@ -4,6 +4,17 @@ ifeq ($(TARGET_SEPOLICY_DIR),)
     TARGET_SEPOLICY_DIR := $(TARGET_BOARD_PLATFORM)
 endif
 
+ifeq ($(TARGET_BOARD_PLATFORM),msm8953)
+    BOARD_VENDOR_SEPOLICY_DIRS += \
+        $(COMMON_SEPOLICY_PATH)/legacy/vendor/ssg \
+        $(COMMON_SEPOLICY_PATH)/legacy/vendor/common \
+        $(COMMON_SEPOLICY_PATH)/legacy/vendor/$(TARGET_SEPOLICY_DIR)
+    ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
+        BOARD_VENDOR_SEPOLICY_DIRS += \
+            $(COMMON_SEPOLICY_PATH)/legacy/vendor/test \
+            $(COMMON_SEPOLICY_PATH)/legacy/vendor/test/sysmonapp
+    endif
+else
 BOARD_VENDOR_SEPOLICY_DIRS += \
     $(COMMON_SEPOLICY_PATH)/generic/vendor/common \
     $(COMMON_SEPOLICY_PATH)/qva/vendor/common \
@@ -13,6 +24,8 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
     SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
         $(COMMON_SEPOLICY_PATH)/qva/vendor/test
+endif
+
 endif
 
 # Common system policies

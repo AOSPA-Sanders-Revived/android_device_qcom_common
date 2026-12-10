@@ -1,0 +1,2 @@
+allow idmap oemfs:file r_file_perms;
+allow idmap oemfs:dir r_dir_perms;

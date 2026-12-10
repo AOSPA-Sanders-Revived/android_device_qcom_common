@@ -25,6 +25,7 @@ QCOM_BOARD_PLATFORMS += \
     kalama \
     lahaina \
     lito \
+    msm8953 \
     msmnile \
     parrot \
     pineapple \
@@ -39,9 +40,10 @@ MSM_VIDC_TARGET_LIST ?= \
     atoll \
     kona \
     lito \
+    msm8953 \
     msmnile
 
-ifneq (,$(filter 4.14 4.19, $(TARGET_KERNEL_VERSION)))
+ifneq (,$(filter 4.9 4.14 4.19, $(TARGET_KERNEL_VERSION)))
 # List of targets that use master side content protection.
 MASTER_SIDE_CP_TARGET_LIST := \
     $(MSMSTEPPE) \
@@ -96,6 +98,8 @@ endif
     atoll \
     msmnile
 
+4_9_FAMILY := msm8953
+
 ifeq ($(call is-board-platform-in-list,$(6_6_FAMILY)),true)
 TARGET_KERNEL_VERSION ?= 6.6
 else ifeq ($(call is-board-platform-in-list,$(6_1_FAMILY)),true)
@@ -110,9 +114,24 @@ else ifeq ($(call is-board-platform-in-list,$(4_19_FAMILY)),true)
 TARGET_KERNEL_VERSION ?= 4.19
 else ifeq ($(call is-board-platform-in-list,$(4_14_FAMILY)),true)
 TARGET_KERNEL_VERSION ?= 4.14
+else ifeq ($(call is-board-platform-in-list,$(4_9_FAMILY)),true)
+TARGET_KERNEL_VERSION ?= 4.9
 endif
 
-ifneq (,$(filter 4.14 4.19 5.4, $(TARGET_KERNEL_VERSION)))
+# Legacy interfaces are also needed when devices build the libraries directly.
+ifeq ($(TARGET_KERNEL_VERSION),4.9)
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom/display \
+    hardware/qcom/media
+
+$(call soong_config_set,rmnetctl,old_rmnet_data,true)
+$(call soong_config_set,qtidisplaycommonsys,gralloc_handle_has_no_custom_content_md_reserved_size,true)
+$(call soong_config_set,qtidisplaycommonsys,gralloc_handle_has_no_ubwcp,true)
+$(call soong_config_set,tinycompress,enable_extended_compress_format,true)
+$(call soong_config_set,tinycompress,loop_compress_read,true)
+endif
+
+ifneq (,$(filter 4.9 4.14 4.19 5.4, $(TARGET_KERNEL_VERSION)))
 $(call soong_config_set,qti_thermal,netlink,false)
 endif
 

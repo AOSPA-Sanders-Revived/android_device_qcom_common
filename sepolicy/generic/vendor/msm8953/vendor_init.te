@@ -1,0 +1,5 @@
+# The vendor init actions in init.qcom.rc chown/chmod the rawdump node and
+# change the eMMC download switch.
+allow vendor_init vendor_rawdump_block_device:blk_file setattr;
+allow vendor_init vendor_rawdump_block_device:lnk_file setattr;
+allow vendor_init vendor_sysfs_emmc_dload:file setattr;

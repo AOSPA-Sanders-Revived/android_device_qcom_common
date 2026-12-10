@@ -64,14 +64,15 @@ ifneq (,$(filter dsprpcd, $(TARGET_COMMON_QTI_COMPONENTS)))
 endif
 
 ifeq ($(TARGET_FWK_SUPPORTS_FULL_VALUEADDS),true)
-ifeq (,$(filter 4.14 4.19 5.4, $(TARGET_KERNEL_VERSION)))
+# Legacy kernels do not use the kernel_platform DLKM setup.
+ifeq (,$(filter 4.9 4.14 4.19 5.4, $(TARGET_KERNEL_VERSION)))
   include $(QCOM_COMMON_PATH)/dlkm/qti-dlkm.mk
 endif
 endif
 
 ifneq (,$(filter gps, $(TARGET_COMMON_QTI_COMPONENTS)))
   include $(QCOM_COMMON_PATH)/system/gps/qti-gps.mk
-  ifeq ($(call is-board-platform-in-list,$(4_14_FAMILY) $(4_19_FAMILY) $(5_4_FAMILY)),true)
+  ifeq ($(call is-board-platform-in-list,$(4_9_FAMILY) $(4_14_FAMILY) $(4_19_FAMILY) $(5_4_FAMILY)),true)
     TARGET_GPS_COMPONENT_VARIANT ?= gps-legacy
   else
     TARGET_GPS_COMPONENT_VARIANT ?= gps
@@ -113,7 +114,7 @@ ifneq (,$(filter perf, $(TARGET_COMMON_QTI_COMPONENTS)))
 endif
 
 ifneq (,$(filter qseecomd, $(TARGET_COMMON_QTI_COMPONENTS)))
-  ifeq ($(call is-board-platform-in-list,$(4_14_FAMILY) $(4_19_FAMILY)),true)
+  ifeq ($(call is-board-platform-in-list,$(4_9_FAMILY) $(4_14_FAMILY) $(4_19_FAMILY)),true)
     TARGET_QSEECOMD_COMPONENT_VARIANT ?= qseecomd-legacy
   else
     TARGET_QSEECOMD_COMPONENT_VARIANT ?= qseecomd
@@ -139,7 +140,7 @@ ifneq (,$(filter wfd, $(TARGET_COMMON_QTI_COMPONENTS)))
 endif
 
 ifneq (,$(filter wlan, $(TARGET_COMMON_QTI_COMPONENTS)))
-  ifeq ($(call is-board-platform-in-list,$(4_14_FAMILY) $(4_19_FAMILY) $(5_4_FAMILY)),true)
+  ifeq ($(call is-board-platform-in-list,$(4_9_FAMILY) $(4_14_FAMILY) $(4_19_FAMILY) $(5_4_FAMILY)),true)
     TARGET_WLAN_COMPONENT_VARIANT ?= wlan-legacy
   else
     TARGET_WLAN_COMPONENT_VARIANT ?= wlan
