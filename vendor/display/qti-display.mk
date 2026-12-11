@@ -73,6 +73,8 @@ else
     TARGET_DISP_DIR := $(TARGET_KERNEL_VERSION)
 endif
 
+$(call soong_config_set, qtidisplay, target_disp_dir, $(TARGET_DISP_DIR))
+
 # Copy Advanced SF Offsets Config if present
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,advanced_sf_offsets.xml,device/qcom/common/vendor/display/$(TARGET_DISP_DIR),$(TARGET_COPY_OUT_VENDOR)/etc/display)
