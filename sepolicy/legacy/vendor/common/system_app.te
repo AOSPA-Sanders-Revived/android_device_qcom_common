@@ -179,3 +179,5 @@ hal_client_domain(system_app, hal_capabilityconfigstore_qti);
 
 #allow system app to access hal_qspmhal
 hal_client_domain(system_app, vendor_hal_qspmhal);
+
+get_prop(system_app, vendor_mpctl_prop)

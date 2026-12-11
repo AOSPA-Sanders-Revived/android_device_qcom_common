@@ -29,3 +29,4 @@
 binder_call(bootanim, mediaserver);
 allow bootanim mediaserver_service:service_manager find;
 userdebug_or_eng(`allow bootanim self:process execmem;')
+get_prop(bootanim, vendor_display_prop)

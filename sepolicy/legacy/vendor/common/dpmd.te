@@ -53,3 +53,6 @@ hwbinder_use(vendor_dpmd)
 userdebug_or_eng(`
     diag_use(vendor_dpmd)
 ')
+
+dontaudit vendor_dpmd vendor_qti_legacy_unimpl_aidl_service:service_manager find;
+dontaudit vendor_dpmd diag_device:chr_file { read write };

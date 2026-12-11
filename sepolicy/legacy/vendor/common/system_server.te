@@ -193,3 +193,4 @@ hal_client_domain(system_server, vendor_hal_qspmhal);
 get_prop(system_server, vendor_qspm_prop)
 
 dontaudit system_server vendor_default_prop:file read;
+dontaudit system_server vendor_snapdragon_service:service_manager find;

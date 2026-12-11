@@ -52,3 +52,4 @@ allow radio hidl_base_hwservice:hwservice_manager add;
 
 #qspm
 hal_client_domain(radio, vendor_hal_qspmhal)
+dontaudit radio vendor_qti_legacy_unimpl_aidl_service:service_manager find;

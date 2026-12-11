@@ -105,3 +105,5 @@ genfscon sysfs /devices/soc/qpnp-typec-9/power_supply/typec u:object_r:sysfs_bat
 # KGSL / GPU devfreq nodes
 genfscon sysfs /devices/platform/soc/1c00000.qcom,kgsl-3d0/devfreq u:object_r:sysfs_devfreq:s0
 genfscon sysfs /devices/platform/soc/1c00000.qcom,kgsl-3d0/kgsl u:object_r:sysfs_kgsl:s0
+genfscon sysfs /devices/platform/soc/1c00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/proc u:object_r:sysfs_kgsl_proc:s0
+genfscon sysfs /devices/platform/soc/1c00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpu_model u:object_r:sysfs_kgsl_gpu_model:s0
