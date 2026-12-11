@@ -26,9 +26,11 @@
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 hal_client_domain(priv_app, vendor_hal_perf)
+hal_client_domain(priv_app_36, vendor_hal_perf)
 # TODO(b/123050471): this grants renderscript exec permissions to the
 # priv_app domain
 allow priv_app rs_exec:file rx_file_perms;
 
 #allow priv_app to access hal_qspmhal
 hal_client_domain(priv_app, vendor_hal_qspmhal)
+hal_client_domain(priv_app_36, vendor_hal_qspmhal)

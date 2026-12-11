@@ -101,3 +101,7 @@ genfscon sysfs /devices/soc/qpnp-wled-22/leds/ u:object_r:sysfs_leds:s0
 genfscon sysfs /devices/soc/qpnp-haptic-24/leds/vibrator u:object_r:sysfs_leds:s0
 genfscon sysfs /devices/soc/qpnp-vadc-14/usbin u:object_r:sysfs_battery_supply:s0
 genfscon sysfs /devices/soc/qpnp-typec-9/power_supply/typec u:object_r:sysfs_battery_supply:s0
+
+# KGSL / GPU devfreq nodes
+genfscon sysfs /devices/platform/soc/1c00000.qcom,kgsl-3d0/devfreq u:object_r:sysfs_devfreq:s0
+genfscon sysfs /devices/platform/soc/1c00000.qcom,kgsl-3d0/kgsl u:object_r:sysfs_kgsl:s0

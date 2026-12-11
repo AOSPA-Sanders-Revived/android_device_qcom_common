@@ -51,9 +51,11 @@ hal_client_domain(platform_app, hal_hbtp)
 
 #for perf-hal call
 hal_client_domain(platform_app, vendor_hal_perf)
+hal_client_domain(platform_app_36, vendor_hal_perf)
 
 #qspmhal
 hal_client_domain(platform_app, vendor_hal_qspmhal)
+hal_client_domain(platform_app_36, vendor_hal_qspmhal)
 
 # allow platform_app to interact with pasr hal
 hal_client_domain(platform_app, vendor_hal_pasrmanager)
