@@ -42,7 +42,7 @@ allow qtidataservices_app hal_datafactory_hwservice:hwservice_manager find;
 allow qtidataservices_app hal_iwlan_hwservice:hwservice_manager find;
 allow qtidataservices_app radio_service:service_manager find;
 allow qtidataservices_app vendor_hal_perf_hwservice:hwservice_manager find;
-allow qtidataservices_app vendor_hal_perf2_service:service_manager find;
+hal_client_domain(qtidataservices_app, vendor_hal_perf)
 
 allow qtidataservices_app sysfs_data:file r_file_perms;
 
