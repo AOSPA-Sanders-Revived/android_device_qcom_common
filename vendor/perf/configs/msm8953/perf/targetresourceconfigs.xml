@@ -37,8 +37,10 @@ as anyway perflock calls of these resources would fail. -->
         <Config MajorValue="0x3" MinorValue="0x15" Supported="no" /> <!-- sched_group_upmigrate -->
         <Config MajorValue="0x3" MinorValue="0x16" Supported="no" /> <!-- sched_group_downmigrate -->
         <Config MajorValue="0x3" MinorValue="0x18" Supported="no" /> <!-- schedtune.prefer_idle -->
-        <Config MajorValue="0x3" MinorValue="0xB" Supported="no" Kernel="4.9" /> <!-- sched_spill_nr_run -->
-        <Config MajorValue="0x3" MinorValue="0xD" Supported="no" Kernel="4.9" /> <!-- sched_restrict_cluster_spill -->
+        <Config MajorValue="0x3" MinorValue="0xB" Supported="no" /> <!-- sched_spill_nr_run -->
+        <Config MajorValue="0x3" MinorValue="0xD" Supported="no" /> <!-- sched_restrict_cluster_spill -->
+        <Config MajorValue="0x4" MinorValue="0x0" Supported="no" /> <!-- lock_min_cores -->
+        <Config MajorValue="0x4" MinorValue="0x1" Supported="no" /> <!-- lock_max_cores -->
 
         <!-- For INTERACTIVE major, all the interactive minors are not supported
         by default as the recent target moved to schedutil. So, for older targets
